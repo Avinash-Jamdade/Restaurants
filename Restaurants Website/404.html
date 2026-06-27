@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page not found. Play our 'Catch the Golden Raan' game or return to The Green Gazebo home page.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Page Not Found | The Green Gazebo Hinjawadi</title>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Navbar Header -->
+  <header class="navbar-header scrolled" id="nav-header">
+    <div class="container navbar-container">
+      <a href="index.html" class="nav-brand" aria-label="The Green Gazebo Home">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="color: var(--color-gold);"><path d="M12 2L2 9h3v11h14V9h3L12 2zm4 16H8v-6h8v6zm-2-8h-4V8h4v2z"/></svg>
+          The Green Gazebo
+        </div>
+        <div class="brand-tagline">Premium Grill & Gazebo</div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li class="nav-link-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-link-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-link-item"><a href="menu.html" class="nav-link">Menu</a></li>
+          <li class="nav-link-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-link-item"><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li class="nav-link-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 01-4.4 2.26 5.4 5.4 0 01-5.14-5.14c0-1.85 1-3.48 2.26-4.4A9.2 9.2 0 0012 3z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zm-5.79-13.8l1.42 1.42 1.41-1.41L6.62 4.79 5.21 6.2zm12.02 12.02l1.42 1.42 1.41-1.41-1.42-1.42-1.41 1.41zM6.2 18.79l1.42-1.42-1.41-1.41-1.42 1.42 1.41 1.41zm12.02-12.02l1.42-1.42-1.41-1.41-1.42 1.42 1.41 1.41z"/></svg>
+        </button>
+
+        <a href="reservation.html" class="btn btn-primary btn-nav-reserve">Book Table</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 404 MAIN AREA -->
+  <section class="error-page-section" aria-label="404 Error Content">
+    <div class="container error-container">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 class="error-title">Taste Path Lost</h1>
+      <p class="error-desc">
+        We couldn't find the culinary page you were looking for. While you are here, try catching the Golden Chicken Raan below!
+      </p>
+
+      <!-- Interactive Mini Game -->
+      <div class="minigame-container">
+        <div class="minigame-title">Catch the Golden Raan</div>
+        <div class="minigame-canvas" id="game-canvas">
+          <div class="minigame-target" id="game-target" style="top: 50px; left: 150px;" aria-label="Catch target">
+            <!-- Raan/Drumstick outline -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 2.22.73 4.27 1.95 5.92L1 21.83c-.2.2-.2.51 0 .71.1.1.23.15.35.15s.25-.05.35-.15l3.91-3.91C7.26 19.4 9.52 20 12 20c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="minigame-score">
+          <span>Score: <strong id="game-score-val" class="text-gold">0</strong></span>
+          <span class="text-muted">Target jumps on click!</span>
+        </div>
+      </div>
+
+      <div>
+        <a href="index.html" class="btn btn-primary">Return To Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUXURY FOOTER -->
+  <footer class="luxury-footer" aria-label="Footer Navigation">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>
+          &copy; 2026 The Green Gazebo. All rights reserved.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+  <!-- Game Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const target = document.getElementById('game-target');
+      const canvas = document.getElementById('game-canvas');
+      const scoreVal = document.getElementById('game-score-val');
+      
+      if (!target || !canvas || !scoreVal) return;
+
+      let score = 0;
+
+      target.addEventListener('click', () => {
+        score++;
+        scoreVal.textContent = score;
+
+        // Teleport target within canvas boundaries (Canvas size: 400x150, Target size: 25x25)
+        const canvasWidth = canvas.clientWidth;
+        const canvasHeight = canvas.clientHeight;
+        
+        const maxLeft = canvasWidth - 30;
+        const maxHeight = canvasHeight - 30;
+
+        const randomLeft = Math.floor(Math.random() * maxLeft);
+        const randomTop = Math.floor(Math.random() * maxHeight);
+
+        target.style.left = `${randomLeft}px`;
+        target.style.top = `${randomTop}px`;
+
+        // Toast feedback
+        showToast('Tender Catch!', `Score: ${score}. Golden Raan captured! 🍗`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>
